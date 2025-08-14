@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Travel Bucket List</title>
+
+<!-- Fonts from Google, hand-picked -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* General body styling */
+body {
+  margin:0;
+  font-family:'Mountains of Christmas', cursive;
+  color:#fff;
+  background: url("https://images.unsplash.com/photo-1602080754553-01a139d2d25e?auto=format&fit=crop&w=1950&q=80") no-repeat center center fixed;
+  background-size: cover;
+  overflow-x: hidden;
+}
+
+/* Dark overlay for better readability */
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.5);
+  z-index: -1;
+}
+
+/* Snow animation */
+.snowflake{
+  position: fixed;
+  top:-10px;
+  font-size:1.2em;
+  color:white;
+  user-select:none;
+  animation:snowfall linear infinite;
+}
+
+@keyframes snowfall{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(100vh);}
+}
+
+/* Different snowflake positions and speeds */
+.snowflake:nth-child(1){left:5%; animation-duration:12s;}
+.snowflake:nth-child(2){left:20%; animation-duration:14s;}
+.snowflake:nth-child(3){left:35%; animation-duration:10s;}
+.snowflake:nth-child(4){left:50%; animation-duration:16s;}
+.snowflake:nth-child(5){left:65%; animation-duration:13s;}
+.snowflake:nth-child(6){left:80%; animation-duration:15s;}
+.snowflake:nth-child(7){left:95%; animation-duration:11s;}
+
+/* Header styling */
+header {
+  text-align:center;
+  padding:30px 20px;
+}
+
+header h1 {
+  font-family:'Great Vibes',cursive;
+  font-size:3.5em;
+  color:gold;
+  text-shadow:2px 2px 8px red,0 0 15px #fff;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  0%{text-shadow:2px 2px 8px red,0 0 10px #fff;}
+  50%{text-shadow:2px 2px 12px red,0 0 25px #fff;}
+  100%{text-shadow:2px 2px 8px red,0 0 10px #fff;}
+}
+
+header p {
+  font-size:1.5em;
+  color:#ffefc6;
+}
+
+/* Section styling */
+.section{
+  background: rgba(255,255,255,0.15);
+  border-radius:20px;
+  padding:25px;
+  margin:20px auto;
+  max-width:900px;
+  backdrop-filter: blur(5px);
+  box-shadow:0 0 25px rgba(255,215,0,0.8);
+  border:2px solid gold;
+  transition: transform 0.3s;
+}
+
+.section:hover{
+  transform: scale(1.02);
+}
+
+.section img{
+  width:100%;
+  border-radius:15px;
+  margin-top:15px;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.section img:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 20px gold;
+}
+
+/* Table styling */
+table{
+  width:100%;
+  border-collapse:collapse;
+  background: rgba(0,0,0,0.5);
+  margin-top:10px;
+}
+
+th, td{
+  padding:10px;
+  border:1px solid gold;
+  text-align:center;
+}
+
+/* Drag & Drop area */
+.dropzone{
+  border:3px dashed gold;
+  padding:25px;
+  text-align:center;
+  border-radius:20px;
+  margin-top:15px;
+  font-size:1.2em;
+  color:#fff;
+  background: rgba(255,0,0,0.1);
+  min-height:120px;
+}
+
+/* Footer styling */
+footer{
+  text-align:center;
+  padding:20px;
+  background: rgba(255,0,0,0.5);
+  color:gold;
+  font-size:1.3em;
+}
+
+/* Form styling */
+form label{
+  display:block;
+  margin-top:10px;
+}
+
+form select, form input{
+  padding:5px;
+  margin-top:5px;
+  border-radius:5px;
+  border:1px solid gold;
+  width:100%;
+}
+
+audio{
+  width:100%;
+  margin-top:10px;
+}
+
+/* Budget slider styling - humanized */
+.range-container {
+  position: relative;
+  width: 100%;
+  margin-top:5px;
+}
+.range-container input[type="range"] {
+  width:100%;
+  -webkit-appearance:none;
+  background: transparent;
+}
+.range-container input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  height: 20px;
+  width: 20px;
+  background: gold;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid white;
+}
+.range-container input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: rgba(255,215,0,0.7);
+  border-radius: 3px;
+}
+.range-container output {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: gold;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Snowflakes floating -->
+<div class="snowflake">❄</div>
+<div class="snowflake">✻</div>
+<div class="snowflake">❄</div>
+<div class="snowflake">✻</div>
+<div class="snowflake">❄</div>
+<div class="snowflake">✻</div>
+<div class="snowflake">❄</div>
+
+<header>
+<h1>My Travel Bucket List</h1>
+<p>Step into a winter wonderland ✨</p>
+</header>
+
+<!-- Top destinations -->
+<section class="section">
+ <!-- Human note: Top 5 Christmas spots -->
+ <h3>🌟 Top 5 Christmas Destinations</h3>
+ <ol>
+  <li>Rovaniemi, Finland</li>
+  <li>Montreux, Switzerland</li>
+  <li>Hakone, Japan</li>
+  <li>Tallinn, Estonia</li>
+  <li>Quebec City, Canada</li>
+ </ol>
+</section>
+
+<!-- Individual places -->
+<section class="section">
+<h2>❄️ Rovaniemi, Finland</h2>
+<ul>
+ <li>Sleep in a glass igloo under the Northern Lights</li>
+ <li>Meet Santa Claus at the Arctic Circle</li>
+ <li>Husky sledding adventure</li>
+</ul>
+<img src="https://i.pinimg.com/736x/f6/02/c0/f602c09bb26b70cadec5173d337d21d3.jpg" alt="Rovaniemi Finland" height="600">
+</section>
+
+<section class="section">
+<h2>🌄 Montreux, Switzerland</h2>
+<ul>
+ <li>Stroll lakeside promenade</li>
+ <li>Explore Chillon Castle</li>
+ <li>Ride GoldenPass Train</li>
+</ul>
+<img src="https://i.pinimg.com/1200x/c5/ef/7c/c5ef7c78ff6584594148a2e7ac39c02f.jpg" alt="Montreux Switzerland" height="600">
+</section>
+
+<!-- Table comparison -->
+<section class="section">
+<h3>📊 Destination Comparison</h3>
+<table>
+<tr>
+ <th>Place</th><th>Best Time</th><th>Budget (Per Day)</th><th>Rating</th>
+</tr>
+<tr>
+ <td>Rovaniemi</td><td>Dec-Feb</td><td>€80-€120 (~₹9,000-₹13,000)</td><td>⭐⭐⭐⭐⭐</td>
+</tr>
+<tr>
+ <td>Montreux</td><td>Dec / Summer</td><td>€120-€180 (~₹13,000-₹19,800)</td><td>⭐⭐⭐⭐☆</td>
+</tr>
+</table>
+</section>
+
+<!-- Trip planning form -->
+<section class="section">
+<h3>📝 Plan Your Trip</h3>
+<form>
+<label for="season">Preferred Travel Season:</label>
+<select id="season">
+ <option>Winter</option>
+ <option>Spring</option>
+ <option>Summer</option>
+ <option>Autumn</option>
+</select>
+
+<label for="tripdate">Planned Trip Date:</label>
+<input type="date" id="tripdate">
+
+<label for="budget">Budget Preference (€ per day):</label>
+<div class="range-container">
+ <input type="range" id="budget" min="50" max="180" step="10" value="100">
+ <output for="budget" id="budgetValue">€100 (~₹11,000)</output>
+</div>
+</form>
+</section>
+
+<!-- Drag & drop images -->
+<section class="section">
+<h3>🎁 Drag Your Dream Trip</h3>
+<img src="https://i.pinimg.com/736x/f0/1d/b2/f01db25d123787b1e7cda0d985635909.jpg" draggable="true" alt="Christmas market" height="600">
+<img src="https://i.pinimg.com/736x/1e/36/f0/1e36f0470280071567456a0aff6e4094.jpg" draggable="true" alt="Winter landscape" height="600">
+<div class="dropzone">Drop your favourite Christmas trip here! 🎄</div>
+</section>
+
+<!-- Music -->
+<section class="section">
+<h3>🎵 Christmas Music</h3>
+<audio controls loop>
+ <source src="MUSIC.mp3" type="audio/mpeg">
+ Your browser does not support the audio element.
+</audio>
+</section>
+
+<!-- YouTube video -->
+<section class="section">
+<h3>🎥 Christmas Travel Playlist</h3>
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/5Y45L5lYVuo" frameborder="0" allowfullscreen></iframe>
+</section>
+
+<footer>
+May your travels be merry & bright! 🎄✨
+</footer>
+
+</body>
+</html>
